@@ -1,0 +1,64 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    font-family: 'Space Grotesk', ui-sans-serif, system-ui;
+    color: #eef3f8;
+    background-color: #0b0e12;
+    --panel-pad: 1.5rem;
+    --card-pad: 1rem;
+    --section-gap: 2rem;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at 20% 20%, rgba(126, 232, 250, 0.2), transparent 45%),
+      radial-gradient(circle at 80% 0%, rgba(163, 244, 106, 0.18), transparent 42%),
+      linear-gradient(180deg, #0b0e12 0%, #111722 100%);
+  }
+
+  [data-density='compact'] {
+    --panel-pad: 1.1rem;
+    --card-pad: 0.75rem;
+    --section-gap: 1.25rem;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background: linear-gradient(160deg, rgba(26, 32, 41, 0.85), rgba(17, 23, 34, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .density-panel {
+    padding: var(--panel-pad);
+  }
+
+  .density-card {
+    padding: var(--card-pad);
+  }
+
+  .density-gap {
+    gap: var(--section-gap);
+  }
+}
